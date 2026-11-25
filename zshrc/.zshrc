@@ -1,3 +1,7 @@
+export PYENV_ROOT="$HOME/.pyenv"
+export PATH="$HOME/.local/opt/pyenv/bin:$PATH"
+eval "$(pyenv init - zsh)"
+
 # load zgen
 source "${HOME}/.zgen/zgen.zsh"
 

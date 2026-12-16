@@ -30,7 +30,6 @@ for f in ~/.zshrc.d/*.zsh; do
 done
 
 export XDG_CONFIG_HOME="$HOME/.config"
-export NODE_EXTRA_CA_CERTS="$HOME/certs/combined-ca-bundle.pem"
 
 eval "$(zoxide init zsh)"
 

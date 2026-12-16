@@ -2,7 +2,7 @@
   "skills": [
     "~/.claude/skills"
   ],
-  "lastChangelogVersion": "0.80.6",
+  "lastChangelogVersion": "1.10.0",
   "defaultProvider": "openai",
   "defaultModel": "gpt-5.6-terra",
   "theme": "dracula-pro",
@@ -19,5 +19,9 @@
     "npm:@tintinweb/pi-tasks",
     "npm:pi-subagents",
     "~/projects/skills"
-  ]
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:@tintinweb/pi-tasks\",\"scope\":\"user\"}": "0.9.1",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0"
+  }
 }

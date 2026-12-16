@@ -17,6 +17,7 @@
   "enableSkillCommands": true,
   "packages": [
     "npm:@tintinweb/pi-tasks",
-    "npm:pi-subagents"
+    "npm:pi-subagents",
+    "~/projects/skills"
   ]
 }

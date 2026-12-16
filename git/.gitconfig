@@ -2,4 +2,6 @@
 	email = mdeleoncosentino@gmail.com
 	name = Marcelo de Leon
 [includeIf "gitdir:~/projects/"]
-	path = /Users/marcelodeleon/.gitconfig-work
+	path = ~/.gitconfig-work
+[init]
+	defaultBranch = main

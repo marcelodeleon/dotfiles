@@ -7,6 +7,7 @@
   "defaultModel": "gpt-5.6-terra",
   "theme": "dracula-pro",
   "hideThinkingBlock": true,
+  "externalEditor": "/opt/homebrew/bin/nvim",
   "enabledModels": [
     "gpt-5.6-sol",
     "gpt-5.6-terra",

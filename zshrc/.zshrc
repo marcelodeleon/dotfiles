@@ -10,7 +10,7 @@ if [[ -n $SSH_CONNECTION ]]; then
   export EDITOR='vim'
   export VISUAL='vim'
 else
-  export EDITOR='/usr/local/bin/nvim-macos-arm64/bin/nvim'
+  export EDITOR='/opt/homebrew/bin/nvim'
   export VISUAL="$EDITOR"
 fi
 
@@ -32,12 +32,12 @@ done
 export XDG_CONFIG_HOME="$HOME/.config"
 export NODE_EXTRA_CA_CERTS="$HOME/certs/combined-ca-bundle.pem"
 
-alias nvim=/usr/local/bin/nvim-macos-arm64/bin/nvim
-
 eval "$(zoxide init zsh)"
 
-# Set up fzf key bindings and fuzzy completion
-source <(fzf --zsh)
+# Set up fzf key bindings and fuzzy completion when installed
+if command -v fzf >/dev/null 2>&1; then
+  source <(fzf --zsh)
+fi
 
 alias ls=eza
 

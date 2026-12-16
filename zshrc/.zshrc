@@ -29,6 +29,11 @@ for f in ~/.zshrc.d/*.zsh; do
   [ -r "$f" ] && source "$f"
 done
 
+# Load the Firecrawl API key from the macOS login Keychain for interactive shells.
+if [[ -o interactive ]]; then
+  export FIRECRAWL_API_KEY="$(security find-generic-password -s "firecrawl-api-key" -w 2>/dev/null)"
+fi
+
 export XDG_CONFIG_HOME="$HOME/.config"
 
 eval "$(zoxide init zsh)"

@@ -38,7 +38,7 @@ export default function (pi: ExtensionAPI) {
       });
 
       try {
-        const res = await fetch("https://api.firecrawl.dev/v1/scrape", {
+        const res = await fetch("https://api.firecrawl.dev/v2/scrape", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -178,7 +178,7 @@ export default function (pi: ExtensionAPI) {
           body.scrapeOptions = { formats: ["markdown"] };
         }
 
-        const res = await fetch("https://api.firecrawl.dev/v1/search", {
+        const res = await fetch("https://api.firecrawl.dev/v2/search", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -213,10 +213,7 @@ export default function (pi: ExtensionAPI) {
           };
         }
 
-        // Handle both v1 (data[]) and v2 (data.web[]) response shapes
-        const results: any[] = Array.isArray(data.data)
-          ? data.data
-          : data.data?.web || [];
+        const results: any[] = data.data?.web || [];
 
         if (results.length === 0) {
           return {

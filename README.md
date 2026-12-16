@@ -9,7 +9,7 @@ Personal configurations managed with [GNU Stow](https://www.gnu.org/software/sto
 - **tmux** - Tmux config with plugins
 - **git** - Global `.gitconfig` (aliases, work include). `~/.gitconfig-work` stays outside the repo.
 - **pi-agent** - Pi settings, themes, and extensions
-- **scripts** - Utility scripts (tmux-sessionizer)
+- **scripts** - Utility scripts installed into `~/.local/bin` (tmux sessionizer and Spotify now-playing status)
 
 > **Note:** Neovim configuration is in a separate repository.
 
@@ -27,11 +27,16 @@ cd ~/dotfiles
 ## How It Works
 
 Uses GNU Stow with three targets:
-- `zshrc`, `tmux`, `aerospace`, `git` → `~`
+- `zshrc`, `tmux`, `aerospace`, `git`, `scripts` → `~`
+  - `scripts/.local/bin/*` therefore lands in `~/.local/bin/`
 - `ghostty`, `starship` → `~/.config` (XDG config directory)
 - `pi-agent` → `~/.pi/agent`
 
 The `.stowrc` file sets `~/.config` as the default target.
+
+The setup script also links the licensed Dracula Pro Ghostty theme from the
+private iCloud checkout into `~/.config/ghostty/themes/dracula-pro`. The theme
+contents are intentionally not committed to this repository.
 
 ## Pi workflow
 

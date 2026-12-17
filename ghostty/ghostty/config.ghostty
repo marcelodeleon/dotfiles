@@ -1,4 +1,5 @@
 theme = "dracula-pro"
+font-size = 20
 term = "xterm-256color"
 
 # Extend the nearest terminal row into fractional bottom padding so tmux's

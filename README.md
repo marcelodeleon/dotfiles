@@ -18,11 +18,21 @@ Personal configurations managed with [GNU Stow](https://www.gnu.org/software/sto
 ```bash
 # Clone the repository
 git clone https://github.com/yourusername/dotfiles.git ~/dotfiles
-
-# Run setup
 cd ~/dotfiles
+
+# Trust the AeroSpace tap, install declared dependencies, and create symlinks
 ./setup.sh
 ```
+
+`setup.sh` trusts the `nikitabobko/tap` AeroSpace tap, installs the
+command-line dependencies declared in `Brewfile` with `brew bundle`, then
+creates the configuration symlinks. Its staged output makes each step explicit.
+To reconcile only the dependencies later, run
+`brew bundle --file=~/projects/dotfiles/Brewfile`.
+
+TPM is installed by Homebrew. After the first tmux reload, press `Ctrl-A`, then
+`Shift-I` to install the configured tmux plugins (`tmux-resurrect` and
+`tmux-continuum`).
 
 ## How It Works
 

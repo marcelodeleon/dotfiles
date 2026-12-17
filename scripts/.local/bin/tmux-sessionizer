@@ -3,7 +3,21 @@
 if [[ $# -eq 1 ]]; then
     selected=$1
 else
-    selected=$({ find ~/projects -mindepth 1 -maxdepth 1 -type d; echo ~/dotfiles; } | fzf)
+    fzf_options=(
+        --layout=reverse
+        --border=rounded
+        --border-label=' Projects '
+        --prompt='Select › '
+        --color='bg:#22212C,bg+:#454158,fg:#F8F8F2,fg+:#F8F8F2,hl:#FF80BF,hl+:#FF80BF,info:#80FFEA,prompt:#9580FF,pointer:#FF80BF,marker:#8AFF80,spinner:#FFCA80,header:#7970A9,border:#9580FF,label:#9580FF,query:#F8F8F2'
+    )
+
+    # The tmux keybinding already launches this script in a popup. Starting a
+    # second fzf popup from inside it causes fzf to exit without a selection.
+    if [[ -z $TMUX ]]; then
+        fzf_options+=(--height=40%)
+    fi
+
+    selected=$(find "$HOME/projects" -mindepth 1 -maxdepth 1 -type d | fzf "${fzf_options[@]}")
 fi
 
 if [[ -z $selected ]]; then

@@ -18,7 +18,7 @@
   "packages": [
     "npm:@tintinweb/pi-tasks",
     "npm:pi-subagents",
-    "~/projects/skills"
+    "../../projects/skills"
   ],
   "extensionChangelogVersions": {
     "{\"source\":\"npm:@tintinweb/pi-tasks\",\"scope\":\"user\"}": "0.9.1",

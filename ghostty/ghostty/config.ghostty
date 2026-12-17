@@ -2,7 +2,8 @@ theme = "dracula-pro"
 font-size = 20
 term = "xterm-256color"
 
-# Extend the nearest terminal row into fractional bottom padding so tmux's
-# status-bar background reaches the physical edge of the window.
-window-padding-color = extend-always
+# Leave a background-colored strip below tmux instead of extending the
+# session and window colors to the physical bottom edge.
+window-padding-y = 2,8
+window-padding-color = background
 keybind = global:cmd+backquote=toggle_quick_terminal

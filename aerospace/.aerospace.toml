@@ -98,6 +98,9 @@ automatically-unhide-macos-hidden-apps = false
     alt-slash = 'layout tiles horizontal vertical'
     alt-comma = 'layout accordion horizontal vertical'
 
+    # Toggle between Ghostty and the previously active application.
+    alt-space = 'exec-and-forget "$HOME/projects/dotfiles/aerospace/bin/toggle-ghostty"'
+
     # See: https://nikitabobko.github.io/AeroSpace/commands#focus
     alt-h = 'focus left'
     alt-j = 'focus down'

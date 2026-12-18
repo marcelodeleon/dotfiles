@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Toggle between Ghostty and the application that was frontmost when Ghostty
+# was activated. This is intentionally not implemented through Command-Tab:
+# synthetic Command-Tab interacts unreliably with macOS's app switcher.
+
+set -u
+
+state_dir="${XDG_CACHE_HOME:-$HOME/Library/Caches}/aerospace"
+state_file="$state_dir/ghostty-toggle-source-bundle-id"
+ghostty_bundle_id='com.mitchellh.ghostty'
+
+frontmost_bundle_id=$(/usr/bin/osascript <<'APPLESCRIPT'
+tell application "System Events"
+    return bundle identifier of first application process whose frontmost is true
+end tell
+APPLESCRIPT
+)
+
+if [[ "$frontmost_bundle_id" == "$ghostty_bundle_id" ]]; then
+    if [[ -s "$state_file" ]]; then
+        source_bundle_id=$(<"$state_file")
+        if [[ "$source_bundle_id" != "$ghostty_bundle_id" ]]; then
+            /usr/bin/open -b "$source_bundle_id"
+        fi
+    fi
+else
+    /bin/mkdir -p "$state_dir"
+    printf '%s\n' "$frontmost_bundle_id" >"$state_file"
+    /usr/bin/open -a Ghostty
+fi
